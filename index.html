@@ -31,7 +31,7 @@ body {
     margin-bottom: 20px;
 }
 
-.card {
+.card, .question-card {
     background: white;
     padding: 22px;
     border-radius: 12px;
@@ -46,13 +46,6 @@ input[type="text"] {
     border: 1px solid #cbd5e1;
     border-radius: 7px;
     font-size: 15px;
-}
-
-.question-card {
-    background: white;
-    padding: 20px;
-    margin-bottom: 15px;
-    border-radius: 12px;
 }
 
 .question-card h3 { color: #2563eb; }
@@ -81,6 +74,11 @@ button {
     background: #2563eb;
     color: white;
     width: 100%;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
 }
 
 .result {
@@ -120,6 +118,14 @@ button {
     margin-bottom: 15px;
 }
 
+.status {
+    background: #eff6ff;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
 .footer {
     text-align: center;
     color: #64748b;
@@ -130,6 +136,7 @@ button {
 </head>
 
 <body>
+
 <div class="container">
 
 <div class="header">
@@ -147,39 +154,62 @@ button {
     <label>Kelas</label>
     <input type="text" id="kelas" placeholder="Contoh: XII Laurensius 1">
 
-    <p id="attemptInfo"></p>
+    <p id="attemptInfo">Maksimal 2 kali pengerjaan.</p>
+
     <button class="start-btn" onclick="startQuiz()">
         MULAI MENGERJAKAN
     </button>
 </div>
 
 <div id="quizArea">
+
     <div class="card">
         <strong id="studentInfo"></strong>
         <p id="attemptLabel"></p>
         <p id="progressText">0 dari 10 soal dijawab</p>
     </div>
 
+    <div class="notice">
+        <strong>Petunjuk Pengerjaan:</strong>
+        <p>1. Bacalah setiap soal dengan teliti.</p>
+        <p>2. Pilih satu jawaban yang paling tepat.</p>
+        <p>3. Pastikan seluruh soal sudah dijawab.</p>
+        <p>4. Tekan tombol kirim untuk melihat nilai.</p>
+    </div>
+
     <div id="quiz"></div>
 
-    <button class="submit-btn" onclick="submitQuiz()">
+    <button class="submit-btn" id="submitBtn"
+        onclick="submitQuiz()">
         KIRIM JAWABAN DAN LIHAT NILAI
     </button>
+
+    <div class="status" id="sendStatus" style="display:none">
+        Mengirim hasil pengerjaan...
+    </div>
 </div>
 
 <div class="card result" id="result">
     <h2>HASIL KUIS</h2>
+
     <p id="resultName"></p>
+
     <div class="score" id="score">0</div>
+
     <p id="scoreText"></p>
     <p id="attemptResult"></p>
+
+    <div class="status" id="sheetsStatus">
+        Hasil sedang dikirim ke Google Sheets.
+    </div>
 
     <div class="review">
         <h3>Kunci Jawaban dan Pembahasan</h3>
         <div id="review"></div>
     </div>
 
-    <button class="start-btn" id="retryBtn" onclick="retryQuiz()">
+    <button class="start-btn" id="retryBtn"
+        onclick="retryQuiz()">
         KERJAKAN ULANG
     </button>
 </div>
@@ -197,8 +227,35 @@ button {
 
 </div>
 
+<!-- FORM PENGIRIMAN GOOGLE SHEETS -->
+<iframe name="sheetsFrame" id="sheetsFrame"
+    style="display:none"></iframe>
+
+<form id="sheetsForm" method="POST"
+    target="sheetsFrame" style="display:none">
+
+    <input type="hidden" name="payload" id="sheetsPayload">
+
+</form>
+
 <script>
+
+// =====================================
+// PENGATURAN GOOGLE SHEETS
+// =====================================
+
+const GOOGLE_SCRIPT_URL =
+"https://script.google.com/macros/s/MASUKKAN_ID_DEPLOYMENT/exec";
+
+const STORAGE_KEY = "kuis_fiskal_attempts_v1";
+
+
+// =====================================
+// DATA SOAL
+// =====================================
+
 const questions = [
+
 {
 level:"C2 – Memahami",
 q:"Pemerintah menggunakan uang pajak untuk membangun jalan, sekolah, dan rumah sakit. Hal tersebut menunjukkan bahwa pajak berfungsi sebagai ....",
@@ -212,6 +269,7 @@ o:[
 a:0,
 e:"Pajak merupakan sumber penerimaan negara untuk membiayai kebutuhan publik."
 },
+
 {
 level:"C2 – Memahami",
 q:"Ketika membeli makanan di restoran, konsumen menemukan pajak pada struk pembayaran. Pungutan tersebut menunjukkan bahwa ....",
@@ -225,6 +283,7 @@ o:[
 a:1,
 e:"Transaksi konsumsi tertentu dapat menjadi objek pajak sesuai ketentuan yang berlaku."
 },
+
 {
 level:"C2 – Memahami",
 q:"APBN disusun pemerintah setiap tahun. Fungsi utama APBN dalam penyelenggaraan negara adalah ....",
@@ -238,6 +297,7 @@ o:[
 a:1,
 e:"APBN merupakan rencana keuangan tahunan pemerintah yang memuat pendapatan, belanja, dan pembiayaan negara."
 },
+
 {
 level:"C3 – Menerapkan",
 q:"Pemerintah daerah memperbaiki jalan yang menghubungkan beberapa desa dengan pusat pasar. Kebijakan tersebut termasuk pengeluaran pemerintah yang bertujuan ....",
@@ -251,6 +311,7 @@ o:[
 a:0,
 e:"Pembangunan jalan memperlancar distribusi barang dan mobilitas masyarakat."
 },
+
 {
 level:"C3 – Menerapkan",
 q:"Ketika perekonomian mengalami perlambatan, pemerintah meningkatkan pembangunan fasilitas umum agar kegiatan ekonomi kembali bergerak. Kebijakan tersebut merupakan ....",
@@ -264,6 +325,7 @@ o:[
 a:0,
 e:"Peningkatan belanja pemerintah merupakan kebijakan fiskal ekspansif untuk mendorong kegiatan ekonomi."
 },
+
 {
 level:"C3 – Menerapkan",
 q:"Pemerintah memberikan bantuan sosial kepada keluarga berpenghasilan rendah untuk menjaga daya beli masyarakat. Kebijakan tersebut merupakan bentuk ....",
@@ -277,6 +339,7 @@ o:[
 a:1,
 e:"Bantuan sosial merupakan salah satu bentuk belanja pemerintah kepada masyarakat yang memenuhi kriteria."
 },
+
 {
 level:"C3 – Menerapkan",
 q:"Pemerintah menaikkan pajak penghasilan bagi kelompok masyarakat berpenghasilan tinggi sesuai ketentuan yang berlaku. Kebijakan tersebut mencerminkan fungsi pajak sebagai ....",
@@ -290,6 +353,7 @@ o:[
 a:1,
 e:"Fungsi distribusi pajak berkaitan dengan pemerataan pendapatan dan pengurangan kesenjangan ekonomi."
 },
+
 {
 level:"C4 – Menganalisis",
 q:"Ketika harga kebutuhan pokok meningkat, daya beli masyarakat menurun. Pemerintah kemudian memberikan bantuan sosial dan meningkatkan subsidi bagi kelompok yang membutuhkan. Tujuan kebijakan tersebut adalah ....",
@@ -303,6 +367,7 @@ o:[
 a:1,
 e:"Bantuan sosial dan subsidi membantu masyarakat menghadapi kenaikan biaya hidup serta menjaga daya beli."
 },
+
 {
 level:"C4 – Menganalisis",
 q:"Pemerintah berencana mengurangi anggaran pendidikan untuk meningkatkan anggaran pembangunan jalan. Jika kebijakan tersebut diterapkan, hal yang perlu dipertimbangkan pemerintah adalah ....",
@@ -316,6 +381,7 @@ o:[
 a:2,
 e:"Pemerintah perlu mempertimbangkan prioritas pembangunan dan kualitas pelayanan publik."
 },
+
 {
 level:"C4 – Menganalisis",
 q:"Pemerintah menurunkan pajak bagi pelaku usaha kecil. Setelah kebijakan diterapkan, pelaku usaha memiliki dana lebih besar untuk mengembangkan usahanya. Analisis yang paling tepat terhadap kebijakan tersebut adalah ....",
@@ -329,57 +395,77 @@ o:[
 a:0,
 e:"Penurunan beban pajak dapat memberikan ruang keuangan bagi pelaku usaha untuk berkembang."
 }
+
 ];
 
-const STORAGE_KEY = "kuis_fiskal_attempts_v1";
-const ID_KEY = "kuis_fiskal_identity_v1";
+
+// =====================================
+// IDENTITAS DAN PERCOBAAN
+// =====================================
 
 let nama = "";
 let kelas = "";
 let attempts = 0;
+let submitting = false;
 
-function getAttempts(){
+function getAttempts() {
     try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return JSON.parse(
+            localStorage.getItem(STORAGE_KEY) || "{}"
+        );
     } catch(e) {
         return {};
     }
 }
 
-function studentKey(n,k){
+function studentKey(n,k) {
     return (n+"|"+k).toLowerCase().trim();
 }
 
-function renderAttemptInfo(){
+function renderAttemptInfo() {
+
     const n = document.getElementById("nama").value.trim();
     const k = document.getElementById("kelas").value.trim();
+
     if(!n || !k) {
         document.getElementById("attemptInfo").innerText =
             "Maksimal 2 kali pengerjaan.";
         return;
     }
+
     const count = getAttempts()[studentKey(n,k)]?.count || 0;
+
     document.getElementById("attemptInfo").innerText =
         `Kesempatan tersisa: ${Math.max(0,2-count)} kali.`;
 }
 
-document.getElementById("nama").addEventListener("input",renderAttemptInfo);
-document.getElementById("kelas").addEventListener("input",renderAttemptInfo);
+document.getElementById("nama")
+.addEventListener("input",renderAttemptInfo);
 
-function startQuiz(){
+document.getElementById("kelas")
+.addEventListener("input",renderAttemptInfo);
+
+
+// =====================================
+// MULAI KUIS
+// =====================================
+
+function startQuiz() {
+
     nama = document.getElementById("nama").value.trim();
     kelas = document.getElementById("kelas").value.trim();
 
-    if(!nama || !kelas){
+    if(!nama || !kelas) {
         alert("Nama dan kelas wajib diisi.");
         return;
     }
 
     const data = getAttempts();
     const key = studentKey(nama,kelas);
+
     attempts = data[key]?.count || 0;
 
-    if(attempts >= 2){
+    if(attempts >= 2) {
         document.getElementById("identity").style.display="none";
         document.getElementById("locked").style.display="block";
         return;
@@ -387,25 +473,35 @@ function startQuiz(){
 
     document.getElementById("identity").style.display="none";
     document.getElementById("quizArea").style.display="block";
+
     document.getElementById("studentInfo").innerText =
         `Nama: ${nama} | Kelas: ${kelas}`;
+
     document.getElementById("attemptLabel").innerText =
         `Pengerjaan ke-${attempts+1} dari maksimal 2 kali`;
 
     renderQuestions();
 }
 
-function renderQuestions(){
+
+// =====================================
+// TAMPILKAN SOAL
+// =====================================
+
+function renderQuestions() {
+
     const quiz = document.getElementById("quiz");
     quiz.innerHTML = "";
 
     questions.forEach((item,index)=>{
+
         let html = `
         <div class="question-card">
         <h3>SOAL ${index+1} | ${item.level}</h3>
         <p><strong>${item.q}</strong></p>`;
 
         item.o.forEach((option,i)=>{
+
             html += `
             <label class="option">
             <input type="radio" name="q${index}"
@@ -413,29 +509,76 @@ function renderQuestions(){
             <strong>${String.fromCharCode(65+i)}.</strong>
             ${option}
             </label>`;
+
         });
 
         html += `</div>`;
         quiz.innerHTML += html;
+
     });
 }
 
-function updateProgress(){
+
+// =====================================
+// PROGRES JAWABAN
+// =====================================
+
+function updateProgress() {
+
     let answered = 0;
+
     questions.forEach((q,i)=>{
-        if(document.querySelector(`input[name="q${i}"]:checked`))
-            answered++;
+
+        if(document.querySelector(
+            `input[name="q${i}"]:checked`
+        )) answered++;
+
     });
+
     document.getElementById("progressText").innerText =
         `${answered} dari 10 soal dijawab`;
 }
 
-function submitQuiz(){
+
+// =====================================
+// KIRIM KE GOOGLE SHEETS
+// =====================================
+
+function sendToGoogleSheets(data) {
+
+    if(!GOOGLE_SCRIPT_URL.includes("/exec") ||
+       GOOGLE_SCRIPT_URL.includes("MASUKKAN_ID")) {
+        return false;
+    }
+
+    const form = document.getElementById("sheetsForm");
+
+    form.action = GOOGLE_SCRIPT_URL;
+
+    document.getElementById("sheetsPayload").value =
+        JSON.stringify(data);
+
+    form.submit();
+
+    return true;
+}
+
+
+// =====================================
+// KIRIM JAWABAN DAN HITUNG NILAI
+// =====================================
+
+function submitQuiz() {
+
+    if(submitting) return;
+
     const selections = questions.map((q,i)=>
-        document.querySelector(`input[name="q${i}"]:checked`)
+        document.querySelector(
+            `input[name="q${i}"]:checked`
+        )
     );
 
-    if(selections.some(x=>!x)){
+    if(selections.some(x=>!x)) {
         alert("Masih ada soal yang belum dijawab. Lengkapi semua soal terlebih dahulu.");
         return;
     }
@@ -443,28 +586,28 @@ function submitQuiz(){
     const data = getAttempts();
     const key = studentKey(nama,kelas);
 
-    // Catat pengerjaan sebelum menampilkan hasil.
     const current = data[key]?.count || 0;
-    if(current >= 2){
+
+    if(current >= 2) {
         alert("Batas pengerjaan sudah tercapai.");
         location.reload();
         return;
     }
 
-    data[key] = {
-        count: current+1,
-        lastName: nama,
-        lastClass: kelas,
-        lastDate: new Date().toISOString()
-    };
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+    submitting = true;
+
+    const submitBtn = document.getElementById("submitBtn");
+    submitBtn.disabled = true;
+    submitBtn.innerText = "MEMPROSES JAWABAN...";
 
     let benar = 0;
     let review = "";
 
     questions.forEach((item,index)=>{
+
         const jawaban = Number(selections[index].value);
         const isCorrect = jawaban === item.a;
+
         if(isCorrect) benar++;
 
         review += `
@@ -476,25 +619,56 @@ function submitQuiz(){
         ${isCorrect?'BENAR':'SALAH'}</span>
         <p>${item.e}</p>
         </div>`;
+
     });
 
     const score = benar*10;
+    const attemptNumber = current+1;
+
+    // Catat percobaan di browser
+    data[key] = {
+        count: attemptNumber,
+        lastName: nama,
+        lastClass: kelas,
+        lastDate: new Date().toISOString()
+    };
+
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+
+    // Kirim data ke Google Sheets
+    const sent = sendToGoogleSheets({
+        nama: nama,
+        kelas: kelas,
+        nilai: score,
+        benar: benar,
+        percobaan: attemptNumber
+    });
 
     document.getElementById("quizArea").style.display="none";
     document.getElementById("result").style.display="block";
+
     document.getElementById("resultName").innerText =
         `${nama} | ${kelas}`;
+
     document.getElementById("score").innerText = score;
+
     document.getElementById("scoreText").innerText =
         `${benar} jawaban benar dari 10 soal.`;
-    document.getElementById("attemptResult").innerText =
-        `Pengerjaan ke-${current+1} dari 2 kesempatan.`;
-    document.getElementById("review").innerHTML=review;
 
-    const remaining = 2-(current+1);
+    document.getElementById("attemptResult").innerText =
+        `Pengerjaan ke-${attemptNumber} dari 2 kesempatan.`;
+
+    document.getElementById("review").innerHTML = review;
+
+    document.getElementById("sheetsStatus").innerText =
+        sent
+        ? "Pengiriman data telah dimulai. Periksa Google Sheets untuk memastikan data masuk."
+        : "Google Sheets belum terhubung. Periksa URL Apps Script.";
+
+    const remaining = 2-attemptNumber;
     const retry = document.getElementById("retryBtn");
 
-    if(remaining > 0){
+    if(remaining > 0) {
         retry.style.display="inline-block";
         retry.innerText="GUNAKAN KESEMPATAN KEDUA";
     } else {
@@ -502,18 +676,32 @@ function submitQuiz(){
         document.getElementById("attemptResult").innerText +=
             " Kesempatan pengerjaan telah habis.";
     }
-    document.getElementById("result").scrollIntoView({behavior:"smooth"});
+
+    document.getElementById("result")
+    .scrollIntoView({behavior:"smooth"});
 }
 
-function retryQuiz(){
+
+// =====================================
+// PENGERJAAN ULANG
+// =====================================
+
+function retryQuiz() {
+
     document.getElementById("result").style.display="none";
     document.getElementById("identity").style.display="block";
+
     document.getElementById("nama").value=nama;
     document.getElementById("kelas").value=kelas;
+
+    submitting = false;
+
     renderAttemptInfo();
 }
 
 renderAttemptInfo();
+
 </script>
+
 </body>
 </html>
