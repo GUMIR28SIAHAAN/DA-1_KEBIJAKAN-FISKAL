@@ -4,150 +4,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kuis Kebijakan Fiskal - Kelas XII</title>
+<title>Kuis Kebijakan Fiskal</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+* { box-sizing: border-box; }
 
 body {
     font-family: Arial, sans-serif;
-    background: #f1f5f9;
+    background: #eef2f7;
     color: #1e293b;
-    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
 }
 
 .container {
     max-width: 850px;
-    margin: 30px auto;
-    padding: 20px;
+    margin: auto;
 }
 
 .header {
-    background: linear-gradient(135deg, #123c69, #2563a6);
+    background: linear-gradient(135deg,#123c69,#2563a6);
     color: white;
-    padding: 30px 20px;
-    border-radius: 15px;
     text-align: center;
+    padding: 28px;
+    border-radius: 15px;
     margin-bottom: 20px;
 }
 
-.header h1 {
-    font-size: 27px;
-    margin-bottom: 8px;
-}
-
-.header p {
-    font-size: 14px;
-}
-
-.identity, .question-card, .result {
+.card {
     background: white;
     padding: 22px;
     border-radius: 12px;
     margin-bottom: 18px;
-    box-shadow: 0 3px 12px rgba(0,0,0,.06);
+    box-shadow: 0 3px 12px #0000000d;
 }
 
-.identity label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 5px;
-}
-
-.identity input {
+input[type="text"] {
     width: 100%;
     padding: 12px;
+    margin: 7px 0 15px;
     border: 1px solid #cbd5e1;
     border-radius: 7px;
-    margin-bottom: 15px;
     font-size: 15px;
 }
 
-.progress-area {
+.question-card {
     background: white;
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 18px;
-}
-
-.progress-bar {
-    height: 10px;
-    background: #e2e8f0;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-top: 8px;
-}
-
-.progress {
-    height: 100%;
-    width: 0%;
-    background: #2563eb;
-    transition: .3s;
-}
-
-.question-card h3 {
-    color: #1d4ed8;
-    font-size: 16px;
-    margin-bottom: 10px;
-}
-
-.question {
-    font-weight: bold;
+    padding: 20px;
     margin-bottom: 15px;
+    border-radius: 12px;
 }
+
+.question-card h3 { color: #2563eb; }
 
 .option {
     display: block;
-    padding: 11px 13px;
+    padding: 12px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     margin: 8px 0;
     cursor: pointer;
-    transition: .2s;
 }
 
-.option:hover {
-    background: #eff6ff;
-    border-color: #2563eb;
-}
-
-.option input {
-    margin-right: 9px;
-}
-
-.option.selected {
-    background: #dbeafe;
-    border-color: #2563eb;
-}
+.option:hover { background: #eff6ff; }
 
 button {
+    padding: 14px 20px;
     border: none;
-    padding: 13px 22px;
     border-radius: 8px;
-    font-size: 15px;
-    font-weight: bold;
     cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
 }
 
-.submit-btn {
+.start-btn, .submit-btn {
     background: #2563eb;
     color: white;
     width: 100%;
-    margin-top: 10px;
-}
-
-.submit-btn:hover {
-    background: #1d4ed8;
-}
-
-.reset-btn {
-    background: #64748b;
-    color: white;
-    margin-top: 15px;
 }
 
 .result {
@@ -156,373 +89,431 @@ button {
 }
 
 .score {
-    font-size: 42px;
-    color: #2563eb;
+    font-size: 55px;
     font-weight: bold;
+    color: #2563eb;
 }
 
-.explanation {
+.review {
     text-align: left;
     margin-top: 20px;
 }
 
-.explanation-item {
+.review-item {
     padding: 14px;
-    border-radius: 8px;
-    margin: 10px 0;
     background: #f8fafc;
     border-left: 5px solid #2563eb;
+    margin: 10px 0;
+    border-radius: 6px;
 }
 
-.correct {
-    color: #15803d;
-    font-weight: bold;
-}
+.green { color: #15803d; font-weight: bold; }
+.red { color: #dc2626; font-weight: bold; }
 
-.wrong {
-    color: #dc2626;
-    font-weight: bold;
+#quizArea { display: none; }
+
+.notice {
+    background: #fff7ed;
+    border-left: 5px solid #f59e0b;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
 }
 
 .footer {
     text-align: center;
     color: #64748b;
+    margin: 25px;
     font-size: 13px;
-    margin-top: 25px;
-}
-
-@media(max-width:600px) {
-    .container {
-        padding: 12px;
-    }
-
-    .header h1 {
-        font-size: 22px;
-    }
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-    <div class="header">
-        <h1>KUIS KEBIJAKAN FISKAL</h1>
-        <p>Ekonomi Kelas XII Fase F | Semester Genap 2026/2027</p>
-        <p>Uji Pemahamanmu: C2 – C4</p>
-    </div>
+<div class="header">
+    <h1>KUIS KEBIJAKAN FISKAL</h1>
+    <p>EKONOMI KELAS XII FASE F</p>
+    <p>Semester Genap Tahun Ajaran 2026/2027</p>
+</div>
 
-    <div class="identity">
-        <label>Nama Peserta Didik</label>
-        <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+<div class="card" id="identity">
+    <h3>IDENTITAS PESERTA DIDIK</h3>
 
-        <label>Kelas</label>
-        <input type="text" id="kelas" placeholder="Contoh: XII Laurensius 1">
-    </div>
+    <label>Nama Lengkap</label>
+    <input type="text" id="nama" placeholder="Masukkan nama lengkap">
 
-    <div class="progress-area">
-        <strong>Progres Pengerjaan</strong>
-        <span id="progressText">0 dari 10 soal dijawab</span>
-        <div class="progress-bar">
-            <div class="progress" id="progress"></div>
-        </div>
+    <label>Kelas</label>
+    <input type="text" id="kelas" placeholder="Contoh: XII Laurensius 1">
+
+    <p id="attemptInfo"></p>
+    <button class="start-btn" onclick="startQuiz()">
+        MULAI MENGERJAKAN
+    </button>
+</div>
+
+<div id="quizArea">
+    <div class="card">
+        <strong id="studentInfo"></strong>
+        <p id="attemptLabel"></p>
+        <p id="progressText">0 dari 10 soal dijawab</p>
     </div>
 
     <div id="quiz"></div>
 
     <button class="submit-btn" onclick="submitQuiz()">
-        SELESAI DAN LIHAT NILAI
+        KIRIM JAWABAN DAN LIHAT NILAI
     </button>
+</div>
 
-    <div class="result" id="result">
-        <h2>HASIL KUIS KAMU</h2>
-        <p id="studentInfo"></p>
-        <div class="score" id="score">0</div>
-        <p id="description"></p>
-        <p id="correctCount"></p>
+<div class="card result" id="result">
+    <h2>HASIL KUIS</h2>
+    <p id="resultName"></p>
+    <div class="score" id="score">0</div>
+    <p id="scoreText"></p>
+    <p id="attemptResult"></p>
 
-        <div class="explanation">
-            <h3>Kunci Jawaban dan Pembahasan</h3>
-            <div id="review"></div>
-        </div>
-
-        <button class="reset-btn" onclick="location.reload()">
-            ULANGI KUIS
-        </button>
+    <div class="review">
+        <h3>Kunci Jawaban dan Pembahasan</h3>
+        <div id="review"></div>
     </div>
 
-    <div class="footer">
-        SMA Swasta RK Bintang Timur Pematangsiantar<br>
-        Mata Pelajaran Ekonomi
-    </div>
+    <button class="start-btn" id="retryBtn" onclick="retryQuiz()">
+        KERJAKAN ULANG
+    </button>
+</div>
+
+<div class="card" id="locked" style="display:none;text-align:center">
+    <h2>BATAS PENGERJAAN TERCAPAI</h2>
+    <p>Kuis ini telah dikerjakan sebanyak 2 kali.</p>
+    <p>Kesempatan pengerjaan sudah habis.</p>
+</div>
+
+<div class="footer">
+    SMA Swasta RK Bintang Timur Pematangsiantar<br>
+    Mata Pelajaran Ekonomi
+</div>
 
 </div>
 
 <script>
-
 const questions = [
 {
 level:"C2 – Memahami",
 q:"Pemerintah menggunakan uang pajak untuk membangun jalan, sekolah, dan rumah sakit. Hal tersebut menunjukkan bahwa pajak berfungsi sebagai ....",
-options:[
+o:[
 "sumber pendapatan negara untuk membiayai kebutuhan publik.",
 "sumber pendapatan masyarakat untuk memenuhi kebutuhan pribadi.",
 "alat perusahaan untuk meningkatkan keuntungan usaha.",
 "dana cadangan masyarakat untuk menghadapi inflasi.",
 "sumber pembiayaan bank untuk memberikan pinjaman."
 ],
-answer:0,
-explain:"Pajak merupakan sumber penerimaan negara yang digunakan untuk membiayai berbagai kebutuhan publik dan penyelenggaraan pemerintahan."
+a:0,
+e:"Pajak merupakan sumber penerimaan negara untuk membiayai kebutuhan publik."
 },
 {
 level:"C2 – Memahami",
 q:"Ketika membeli makanan di restoran, konsumen menemukan pajak pada struk pembayaran. Pungutan tersebut menunjukkan bahwa ....",
-options:[
+o:[
 "seluruh harga barang menjadi pendapatan pemerintah.",
 "kegiatan konsumsi dapat menjadi salah satu objek pemungutan pajak.",
 "setiap transaksi masyarakat dikenakan pajak penghasilan.",
 "pajak hanya dibebankan kepada pemilik usaha.",
 "pembayaran pajak menggantikan kewajiban membeli barang."
 ],
-answer:1,
-explain:"Transaksi konsumsi tertentu dapat dikenai pajak, seperti Pajak Barang dan Jasa Tertentu (PBJT) sesuai ketentuan yang berlaku."
+a:1,
+e:"Transaksi konsumsi tertentu dapat menjadi objek pajak sesuai ketentuan yang berlaku."
 },
 {
 level:"C2 – Memahami",
 q:"APBN disusun pemerintah setiap tahun. Fungsi utama APBN dalam penyelenggaraan negara adalah ....",
-options:[
+o:[
 "menentukan seluruh harga barang di pasar.",
 "mengatur pendapatan dan belanja negara dalam satu periode.",
 "menjamin seluruh perusahaan memperoleh keuntungan.",
 "menetapkan jumlah barang yang harus diproduksi masyarakat.",
 "mengatur pendapatan pribadi seluruh warga negara."
 ],
-answer:1,
-explain:"APBN merupakan rencana keuangan tahunan pemerintah yang memuat rencana pendapatan, belanja, dan pembiayaan negara."
+a:1,
+e:"APBN merupakan rencana keuangan tahunan pemerintah yang memuat pendapatan, belanja, dan pembiayaan negara."
 },
 {
 level:"C3 – Menerapkan",
 q:"Pemerintah daerah memperbaiki jalan yang menghubungkan beberapa desa dengan pusat pasar. Kebijakan tersebut termasuk pengeluaran pemerintah yang bertujuan ....",
-options:[
+o:[
 "meningkatkan akses masyarakat dan memperlancar kegiatan ekonomi.",
 "membatasi kegiatan perdagangan antardaerah.",
 "mengurangi jumlah kegiatan produksi masyarakat.",
 "meningkatkan beban biaya transportasi masyarakat.",
 "mengurangi kesempatan kerja di wilayah pedesaan."
 ],
-answer:0,
-explain:"Pembangunan infrastruktur jalan memperlancar distribusi barang, mobilitas masyarakat, dan kegiatan ekonomi."
+a:0,
+e:"Pembangunan jalan memperlancar distribusi barang dan mobilitas masyarakat."
 },
 {
 level:"C3 – Menerapkan",
 q:"Ketika perekonomian mengalami perlambatan, pemerintah meningkatkan pembangunan fasilitas umum agar kegiatan ekonomi kembali bergerak. Kebijakan tersebut merupakan ....",
-options:[
+o:[
 "kebijakan fiskal ekspansif melalui peningkatan belanja pemerintah.",
 "kebijakan fiskal kontraktif melalui pengurangan belanja pemerintah.",
 "kebijakan moneter ekspansif melalui penurunan suku bunga.",
 "kebijakan moneter kontraktif melalui pembatasan kredit.",
 "kebijakan perdagangan melalui pembatasan impor."
 ],
-answer:0,
-explain:"Peningkatan belanja pemerintah merupakan kebijakan fiskal ekspansif yang bertujuan mendorong permintaan agregat dan kegiatan ekonomi."
+a:0,
+e:"Peningkatan belanja pemerintah merupakan kebijakan fiskal ekspansif untuk mendorong kegiatan ekonomi."
 },
 {
 level:"C3 – Menerapkan",
 q:"Pemerintah memberikan bantuan sosial kepada keluarga berpenghasilan rendah untuk menjaga daya beli masyarakat. Kebijakan tersebut merupakan bentuk ....",
-options:[
+o:[
 "pengurangan penerimaan negara dari sektor ekspor.",
 "peningkatan belanja negara melalui transfer kepada masyarakat.",
 "pembatasan konsumsi masyarakat melalui kenaikan pajak.",
 "pengurangan pengeluaran negara melalui subsidi.",
 "peningkatan penerimaan negara melalui pajak langsung."
 ],
-answer:1,
-explain:"Bantuan sosial merupakan salah satu bentuk belanja pemerintah berupa transfer kepada masyarakat yang memenuhi kriteria."
+a:1,
+e:"Bantuan sosial merupakan salah satu bentuk belanja pemerintah kepada masyarakat yang memenuhi kriteria."
 },
 {
 level:"C3 – Menerapkan",
 q:"Pemerintah menaikkan pajak penghasilan bagi kelompok masyarakat berpenghasilan tinggi sesuai ketentuan yang berlaku. Kebijakan tersebut mencerminkan fungsi pajak sebagai ....",
-options:[
+o:[
 "fungsi stabilisasi.",
 "fungsi distribusi.",
 "fungsi produksi.",
 "fungsi konsumsi.",
 "fungsi perdagangan."
 ],
-answer:1,
-explain:"Fungsi distribusi pajak berkaitan dengan pemerataan pendapatan dan pengurangan kesenjangan ekonomi melalui sistem perpajakan."
+a:1,
+e:"Fungsi distribusi pajak berkaitan dengan pemerataan pendapatan dan pengurangan kesenjangan ekonomi."
 },
 {
 level:"C4 – Menganalisis",
 q:"Ketika harga kebutuhan pokok meningkat, daya beli masyarakat menurun. Pemerintah kemudian memberikan bantuan sosial dan meningkatkan subsidi bagi kelompok yang membutuhkan. Tujuan kebijakan tersebut adalah ....",
-options:[
+o:[
 "meningkatkan beban pengeluaran rumah tangga.",
 "menjaga daya beli dan membantu masyarakat memenuhi kebutuhan.",
 "mengurangi pendapatan masyarakat secara langsung.",
 "membatasi peredaran barang kebutuhan pokok.",
 "meningkatkan penerimaan pajak dari seluruh masyarakat."
 ],
-answer:1,
-explain:"Bantuan sosial dan subsidi ditujukan untuk membantu masyarakat menghadapi kenaikan biaya hidup serta menjaga daya beli."
+a:1,
+e:"Bantuan sosial dan subsidi membantu masyarakat menghadapi kenaikan biaya hidup serta menjaga daya beli."
 },
 {
 level:"C4 – Menganalisis",
 q:"Pemerintah berencana mengurangi anggaran pendidikan untuk meningkatkan anggaran pembangunan jalan. Jika kebijakan tersebut diterapkan, hal yang perlu dipertimbangkan pemerintah adalah ....",
-options:[
+o:[
 "pembangunan jalan selalu lebih penting daripada pendidikan.",
 "pengurangan anggaran pendidikan tidak memengaruhi kualitas layanan.",
 "keseimbangan kebutuhan pembangunan dan kualitas pelayanan publik.",
 "seluruh anggaran negara harus dialihkan ke infrastruktur.",
 "pembangunan jalan dapat menggantikan fungsi pendidikan."
 ],
-answer:2,
-explain:"Pemerintah perlu mempertimbangkan manfaat, prioritas, dan dampak setiap jenis belanja agar kebutuhan pembangunan dan pelayanan publik tetap terpenuhi."
+a:2,
+e:"Pemerintah perlu mempertimbangkan prioritas pembangunan dan kualitas pelayanan publik."
 },
 {
 level:"C4 – Menganalisis",
 q:"Pemerintah menurunkan pajak bagi pelaku usaha kecil. Setelah kebijakan diterapkan, pelaku usaha memiliki dana lebih besar untuk mengembangkan usahanya. Analisis yang paling tepat terhadap kebijakan tersebut adalah ....",
-options:[
+o:[
 "menurunkan pajak dapat mendorong kegiatan usaha dan investasi.",
 "menurunkan pajak selalu meningkatkan penerimaan negara.",
 "menurunkan pajak menyebabkan seluruh harga barang naik.",
 "menurunkan pajak menghilangkan kewajiban usaha membayar pajak.",
 "menurunkan pajak mengurangi kesempatan masyarakat untuk bekerja."
 ],
-answer:0,
-explain:"Penurunan beban pajak dapat memberikan ruang keuangan bagi pelaku usaha untuk mengembangkan usaha dan melakukan investasi."
+a:0,
+e:"Penurunan beban pajak dapat memberikan ruang keuangan bagi pelaku usaha untuk berkembang."
 }
 ];
 
-const quiz = document.getElementById("quiz");
+const STORAGE_KEY = "kuis_fiskal_attempts_v1";
+const ID_KEY = "kuis_fiskal_identity_v1";
 
-questions.forEach((item,index)=>{
-    let html = `
-    <div class="question-card">
+let nama = "";
+let kelas = "";
+let attempts = 0;
+
+function getAttempts(){
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch(e) {
+        return {};
+    }
+}
+
+function studentKey(n,k){
+    return (n+"|"+k).toLowerCase().trim();
+}
+
+function renderAttemptInfo(){
+    const n = document.getElementById("nama").value.trim();
+    const k = document.getElementById("kelas").value.trim();
+    if(!n || !k) {
+        document.getElementById("attemptInfo").innerText =
+            "Maksimal 2 kali pengerjaan.";
+        return;
+    }
+    const count = getAttempts()[studentKey(n,k)]?.count || 0;
+    document.getElementById("attemptInfo").innerText =
+        `Kesempatan tersisa: ${Math.max(0,2-count)} kali.`;
+}
+
+document.getElementById("nama").addEventListener("input",renderAttemptInfo);
+document.getElementById("kelas").addEventListener("input",renderAttemptInfo);
+
+function startQuiz(){
+    nama = document.getElementById("nama").value.trim();
+    kelas = document.getElementById("kelas").value.trim();
+
+    if(!nama || !kelas){
+        alert("Nama dan kelas wajib diisi.");
+        return;
+    }
+
+    const data = getAttempts();
+    const key = studentKey(nama,kelas);
+    attempts = data[key]?.count || 0;
+
+    if(attempts >= 2){
+        document.getElementById("identity").style.display="none";
+        document.getElementById("locked").style.display="block";
+        return;
+    }
+
+    document.getElementById("identity").style.display="none";
+    document.getElementById("quizArea").style.display="block";
+    document.getElementById("studentInfo").innerText =
+        `Nama: ${nama} | Kelas: ${kelas}`;
+    document.getElementById("attemptLabel").innerText =
+        `Pengerjaan ke-${attempts+1} dari maksimal 2 kali`;
+
+    renderQuestions();
+}
+
+function renderQuestions(){
+    const quiz = document.getElementById("quiz");
+    quiz.innerHTML = "";
+
+    questions.forEach((item,index)=>{
+        let html = `
+        <div class="question-card">
         <h3>SOAL ${index+1} | ${item.level}</h3>
-        <p class="question">${item.q}</p>
-    `;
+        <p><strong>${item.q}</strong></p>`;
 
-    item.options.forEach((option,i)=>{
-        html += `
-        <label class="option" id="opt-${index}-${i}">
+        item.o.forEach((option,i)=>{
+            html += `
+            <label class="option">
             <input type="radio" name="q${index}"
             value="${i}" onchange="updateProgress()">
             <strong>${String.fromCharCode(65+i)}.</strong>
             ${option}
-        </label>
-        `;
-    });
+            </label>`;
+        });
 
-    html += `</div>`;
-    quiz.innerHTML += html;
-});
+        html += `</div>`;
+        quiz.innerHTML += html;
+    });
+}
 
 function updateProgress(){
     let answered = 0;
-
     questions.forEach((q,i)=>{
-        if(document.querySelector(`input[name="q${i}"]:checked`)){
+        if(document.querySelector(`input[name="q${i}"]:checked`))
             answered++;
-        }
     });
-
     document.getElementById("progressText").innerText =
-        `${answered} dari ${questions.length} soal dijawab`;
-
-    document.getElementById("progress").style.width =
-        (answered/questions.length*100)+"%";
+        `${answered} dari 10 soal dijawab`;
 }
 
 function submitQuiz(){
+    const selections = questions.map((q,i)=>
+        document.querySelector(`input[name="q${i}"]:checked`)
+    );
 
-    const nama = document.getElementById("nama").value.trim();
-    const kelas = document.getElementById("kelas").value.trim();
-
-    if(!nama || !kelas){
-        alert("Silakan isi nama dan kelas terlebih dahulu.");
+    if(selections.some(x=>!x)){
+        alert("Masih ada soal yang belum dijawab. Lengkapi semua soal terlebih dahulu.");
         return;
     }
 
+    const data = getAttempts();
+    const key = studentKey(nama,kelas);
+
+    // Catat pengerjaan sebelum menampilkan hasil.
+    const current = data[key]?.count || 0;
+    if(current >= 2){
+        alert("Batas pengerjaan sudah tercapai.");
+        location.reload();
+        return;
+    }
+
+    data[key] = {
+        count: current+1,
+        lastName: nama,
+        lastClass: kelas,
+        lastDate: new Date().toISOString()
+    };
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+
     let benar = 0;
-    let kosong = 0;
     let review = "";
 
     questions.forEach((item,index)=>{
-
-        const selected = document.querySelector(
-            `input[name="q${index}"]:checked`
-        );
-
-        const jawaban = selected ? Number(selected.value) : -1;
-        const benarText = String.fromCharCode(65+item.answer);
-
-        if(jawaban === -1){
-            kosong++;
-        }
-
-        if(jawaban === item.answer){
-            benar++;
-        }
-
-        const status = jawaban === item.answer
-            ? `<span class="correct">BENAR</span>`
-            : `<span class="wrong">${jawaban === -1 ? "BELUM DIJAWAB" : "SALAH"}</span>`;
+        const jawaban = Number(selections[index].value);
+        const isCorrect = jawaban === item.a;
+        if(isCorrect) benar++;
 
         review += `
-        <div class="explanation-item">
-            <strong>Nomor ${index+1} (${item.level})</strong><br>
-            Jawaban kamu:
-            ${jawaban === -1 ? "Belum dijawab" : String.fromCharCode(65+jawaban)}
-            <br>
-            Kunci jawaban: <strong>${benarText}</strong><br>
-            Status: ${status}<br>
-            <p>${item.explain}</p>
-        </div>
-        `;
+        <div class="review-item">
+        <strong>Nomor ${index+1} (${item.level})</strong><br>
+        Jawaban kamu: ${String.fromCharCode(65+jawaban)}<br>
+        Kunci jawaban: <strong>${String.fromCharCode(65+item.a)}</strong><br>
+        Status: <span class="${isCorrect?'green':'red'}">
+        ${isCorrect?'BENAR':'SALAH'}</span>
+        <p>${item.e}</p>
+        </div>`;
     });
 
-    const nilai = benar * 10;
+    const score = benar*10;
 
-    document.getElementById("studentInfo").innerText =
-        "Nama: "+nama+" | Kelas: "+kelas;
+    document.getElementById("quizArea").style.display="none";
+    document.getElementById("result").style.display="block";
+    document.getElementById("resultName").innerText =
+        `${nama} | ${kelas}`;
+    document.getElementById("score").innerText = score;
+    document.getElementById("scoreText").innerText =
+        `${benar} jawaban benar dari 10 soal.`;
+    document.getElementById("attemptResult").innerText =
+        `Pengerjaan ke-${current+1} dari 2 kesempatan.`;
+    document.getElementById("review").innerHTML=review;
 
-    document.getElementById("score").innerText =
-        nilai;
+    const remaining = 2-(current+1);
+    const retry = document.getElementById("retryBtn");
 
-    document.getElementById("correctCount").innerText =
-        `Jawaban benar: ${benar} | Salah: ${questions.length-benar-kosong} | Kosong: ${kosong}`;
-
-    let keterangan = "";
-
-    if(nilai >= 90){
-        keterangan = "Hebat! Pemahaman kamu sangat baik.";
-    } else if(nilai >= 80){
-        keterangan = "Bagus! Kamu sudah memahami sebagian besar materi.";
-    } else if(nilai >= 70){
-        keterangan = "Baik! Terus tingkatkan pemahamanmu.";
+    if(remaining > 0){
+        retry.style.display="inline-block";
+        retry.innerText="GUNAKAN KESEMPATAN KEDUA";
     } else {
-        keterangan = "Tetap semangat! Pelajari kembali materi dan pembahasannya.";
+        retry.style.display="none";
+        document.getElementById("attemptResult").innerText +=
+            " Kesempatan pengerjaan telah habis.";
     }
-
-    document.getElementById("description").innerText = keterangan;
-    document.getElementById("review").innerHTML = review;
-
-    document.getElementById("result").style.display = "block";
-
-    document.querySelector(".submit-btn").disabled = true;
-    document.querySelector(".submit-btn").style.display = "none";
-
-    document.querySelectorAll("input[type=radio]").forEach(input=>{
-        input.disabled = true;
-    });
-
-    document.getElementById("result").scrollIntoView({
-        behavior:"smooth"
-    });
+    document.getElementById("result").scrollIntoView({behavior:"smooth"});
 }
 
-</script>
+function retryQuiz(){
+    document.getElementById("result").style.display="none";
+    document.getElementById("identity").style.display="block";
+    document.getElementById("nama").value=nama;
+    document.getElementById("kelas").value=kelas;
+    renderAttemptInfo();
+}
 
+renderAttemptInfo();
+</script>
 </body>
 </html>
